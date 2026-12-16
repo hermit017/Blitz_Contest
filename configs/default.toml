@@ -1,0 +1,20 @@
+# Default Blitz Contest game & experiment configuration
+
+[experiment]
+name = "default"
+master_seed = 42
+
+[game]
+# Piece-type roll rule when two active players own different piece types:
+# "intersection" (default): roll only from piece types owned by BOTH active players
+# "union": roll from piece types owned by EITHER active player (original script.js behavior)
+piece_roll_rule = "intersection"
+
+# Hard maximum turn cap to prevent infinite loops in headless simulations
+max_turns = 200
+
+# Draw if this many consecutive turns occur without any piece destruction/capture
+no_capture_draw_turns = 50
+
+# Optional pre-move communication/negotiation hook (disabled in v1)
+enable_communication = false

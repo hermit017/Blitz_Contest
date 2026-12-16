@@ -1,0 +1,31 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "blitz-contest"
+version = "0.1.0"
+description = "Fast, deterministic Rust core engine with Python/PettingZoo bindings for Blitz Contest AI research"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "gymnasium>=0.29,<2.0",
+    "numpy>=1.26,<3.0",
+    "pettingzoo>=1.24,<2.0",
+]
+
+[dependency-groups]
+dev = [
+    "maturin>=1.7,<2.0",
+    "pytest>=8.0,<9.0",
+]
+
+[tool.maturin]
+python-source = "python"
+module-name = "blitz_contest._core"
+manifest-path = "crates/blitz-py/Cargo.toml"
+features = ["pyo3/extension-module"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -14,12 +14,39 @@ from blitz_contest._core import (
     py_canonical_action_to_world as canonical_action_to_world,
     py_world_action_to_canonical as world_action_to_canonical,
 )
+from blitz_contest.agents import (
+    ActionScore,
+    Agent,
+    HeuristicBotV0,
+    HeuristicWeights,
+    RandomAgent,
+    available_agents,
+    compute_threatened_squares,
+    create_agent,
+    register_agent,
+)
 from blitz_contest.env import BlitzParallelEnv, parallel_env
+from blitz_contest.logging_io import (
+    MetricsLogger,
+    MetricsRecord,
+    MetricsTailer,
+    ReplaySession,
+    TurnSnapshot,
+    extract_board_heatmaps,
+    load_metrics_jsonl,
+    snapshot_from_game,
+)
 from blitz_contest.metadata import (
     ExperimentMetadata,
     get_git_state,
     load_config_file,
     record_experiment_metadata,
+)
+from blitz_contest.runner import (
+    MatchOutcome,
+    SweepResult,
+    play_match,
+    run_headless_sweep,
 )
 
 __all__ = [
@@ -28,17 +55,38 @@ __all__ = [
     "NUM_PLAYERS",
     "OBS_CHANNELS",
     "PASS_ACTION",
+    "ActionScore",
+    "Agent",
     "BlitzBatchEnv",
     "BlitzGame",
     "BlitzParallelEnv",
     "ExperimentMetadata",
+    "HeuristicBotV0",
+    "HeuristicWeights",
+    "MatchOutcome",
+    "MetricsLogger",
+    "MetricsRecord",
+    "MetricsTailer",
+    "RandomAgent",
+    "ReplaySession",
+    "SweepResult",
     "TurnResult",
+    "TurnSnapshot",
+    "available_agents",
     "canonical_action_to_world",
+    "compute_threatened_squares",
+    "create_agent",
     "decode_action",
     "encode_action",
+    "extract_board_heatmaps",
     "get_git_state",
     "load_config_file",
+    "load_metrics_jsonl",
     "parallel_env",
+    "play_match",
     "record_experiment_metadata",
+    "register_agent",
+    "run_headless_sweep",
+    "snapshot_from_game",
     "world_action_to_canonical",
 ]

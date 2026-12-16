@@ -97,3 +97,31 @@ A phased roadmap for rewriting **Blitz Contest** into a fast, headless, determin
 - [ ] **Stage 4 (Optional Extensions):**
   - [ ] Add an explicit pre-move signaling/negotiation channel (discrete tokens for MARL or natural language for local LLMs).
   - [ ] Compile `blitz-core` to **WASM** so the browser UI can replay AI matches or let you play against trained models using the exact same Rust engine.
+
+---
+
+## Phase 6: Native Desktop Research Workbench (`PySide6` + `pyqtgraph`) — Headless Logging & Live On-Demand Viewer
+A browser-free local workstation interface decoupled from headless training: headless jobs run at full speed writing deterministic replays and structured metrics to disk, while the desktop app inspects replays, runs live matches on demand with agent score/policy overlays, and tracks adaptation/evolution metrics.
+
+- [ ] **Optional GUI Packaging & CLI Entrypoints:**
+  - [ ] Add an optional `gui` dependency group (`PySide6`, `pyqtgraph`) in `pyproject.toml` so headless/container builds (`Containerfile`) stay minimal (`uv sync --extra gui` on workstations).
+  - [ ] Expose CLI entrypoints (`blitz-workbench` for the desktop GUI, `blitz-run` for headless match/sweep runs).
+- [ ] **Agent Protocol, Baseline Bots & Headless Runner:**
+  - [ ] Define an extensible `Agent` protocol (`select_action` + optional `score_actions` hook for live move-score / policy-probability overlays).
+  - [ ] Implement seeded `RandomAgent` and `HeuristicBotV0` (direct Python port of the 6-feature bot in `web/script.js` with inspectable per-move feature breakdowns).
+  - [ ] Build a headless evaluation/sweep runner that executes seeded batches at full speed, saving `metadata.json`, `metrics.jsonl`, and sample deterministic `replays/*.jsonl`.
+- [ ] **Deterministic Replay & Metrics I/O (`python/blitz_contest/logging_io.py`):**
+  - [ ] Implement `ReplaySession` to load `blitz-core` JSONL replays, re-simulate via `BlitzGame`, and provide random-access turn snapshots (board, slot roll, moves, events) for forward/backward scrubbing.
+  - [ ] Define and implement streaming `metrics.jsonl` writer/reader (step/generation, win/draw rates, ratings, avg turns, collision/duel/capture rates, optional agent weights/parameters, and linked replay paths) with live tailing support.
+- [ ] **Match & Replay Viewer Tab (Live On-Demand + Replay Scrubbing):**
+  - [ ] Build a custom 2D 8×8 Qt board widget (void corners, P1–P4 colors, Rook/Bishop/Queen/Neutral Pawn rendering, active slot indicator, move arrows, and collision/duel/capture highlights).
+  - [ ] Add live-match controls (per-seat agent selector, seed, piece roll rule, Play/Pause, Step Forward/Back, timeline scrubber, speed slider, Save/Load JSONL replay).
+  - [ ] Add a Live Agent Inspector (toggleable board overlay showing move scores/probabilities + top-move feature breakdown) and turn-by-turn Battle Log.
+- [ ] **Evolution & Learning Metrics Dashboard Tab (`pyqtgraph`):**
+  - [ ] Load and live-tail any run directory's `metrics.jsonl` (auto-refresh while headless training or sweeps run in another process).
+  - [ ] Plot win/draw rates, OpenSkill/rating trajectories, game-dynamics rates (collisions, duels, turn length), and evolving parameter/weight trajectories.
+  - [ ] Render 8×8 board heatmaps (piece activity, captures, collisions, duels) aggregated across run replays.
+  - [ ] Support click-to-replay from logged checkpoints/matches directly into the Match Viewer tab.
+- [ ] **Testing & Verification:**
+  - [ ] Unit tests for `RandomAgent`, `HeuristicBotV0` (heuristic feature fidelity & determinism), `ReplaySession`, `metrics.jsonl` I/O, and headless runner.
+  - [ ] Offscreen Qt smoke tests (`QT_QPA_PLATFORM=offscreen`) verifying GUI startup, live match stepping, replay loading, and metrics dashboard rendering.
